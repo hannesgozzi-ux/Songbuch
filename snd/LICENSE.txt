@@ -1,0 +1,4 @@
+Gitarren-Samples (ac_* = guitar-acoustic, el_* = guitar-electric)
+aus "tonejs-instruments" von Nicholas Brosowsky, https://github.com/nbrosowsky/tonejs-instruments
+Lizenz: Creative Commons Attribution 3.0 (CC BY 3.0), https://creativecommons.org/licenses/by/3.0/
+Bearbeitet: Stille am Anfang entfernt, auf 4,5 s gekürzt, ausgeblendet, als 80 kbit/s MP3 neu kodiert.
