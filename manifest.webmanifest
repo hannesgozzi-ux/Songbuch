@@ -1,1 +1,1 @@
-{"name": "Songbuch", "short_name": "Songbuch", "start_url": ".", "display": "standalone", "background_color": "#ffffff", "theme_color": "#9fdcca", "icons": [{"src": "img/strat.png", "sizes": "405x555", "type": "image/png"}]}
+{"name": "Songbuch", "short_name": "Songbuch", "start_url": ".", "display": "standalone", "background_color": "#ffffff", "theme_color": "#2b1d16", "icons": [{"src": "img/strat.png", "sizes": "405x555", "type": "image/png"}]}
