@@ -813,7 +813,7 @@ function cleanSets(sets){const out={};gList().forEach(g=>{const s=sets&&sets[g.i
 const SND_RULES=`Werte: Drehregler als Zahl im Bereich min–max (halbe Schritte erlaubt), Schalter und Wahlschalter als Index der Option, beginnend bei 0. Lautstärke-Regler am Verstärker auf Zimmerlautstärke (ca. 3–5). Antworte NUR mit JSON.`;
 const PICKP=['über dem Hals-Tonabnehmer','über dem mittleren Tonabnehmer','über dem Steg-Tonabnehmer'],PICKW=['warm und weich','ausgewogen','hell und knackig'];
 function pickHTML(pk){if(!pk||pk.pos==null)return '';const i=Math.max(0,Math.min(2,+pk.pos)),y=[75,93,112][i];
-  return `<div class="pick"><div class="strat"><img src="img/tele.png" alt="Fender Telecaster 1951" loading="lazy"></div><div><b>Anschlagen ${PICKP[i]}</b><span class="small"> · ${PICKW[i]}</span>${pk.txt?`<p>${esc(pk.txt)}</p>`:''}</div></div>`}
+  return `<div class="pick"><div><b>Anschlagen ${PICKP[i]}</b><span class="small"> · ${PICKW[i]}</span>${pk.txt?`<p>${esc(pk.txt)}</p>`:''}</div></div>`}
 function soundTab(song,body){const sn=song.sound||{},gl=gList(),ed=st.sedit===song.id;
   if(!gl.length){body.innerHTML='<p class="empty">Noch kein Equipment eingetragen. Unter <a href="#gear">Equipment</a> Gitarre und Verstärker anlegen.</p>';return}
   if(ed){const d=st.sdraft||(st.sdraft={tip:sn.tip||'',pick:{...(sn.pick||{})},sets:JSON.parse(JSON.stringify(sn.sets||{}))});
