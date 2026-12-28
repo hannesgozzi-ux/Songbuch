@@ -20,22 +20,22 @@ async function getJSON(keyB64, path) { return JSON.parse(new TextDecoder().decod
 
 /* ---------------- icons ---------------- */
 const I = {
-  haus: '<path d="M8 30L32 10l24 20v24H8z" fill="#c98a4b" stroke="#2a1d16" stroke-width="3"/><path d="M4 32L32 8l28 24" fill="none" stroke="#f4ecdc" stroke-width="5" stroke-linecap="round"/><rect x="26" y="38" width="12" height="16" fill="#2a1d16"/><rect x="14" y="34" width="8" height="8" fill="#e9b949"/><rect x="42" y="34" width="8" height="8" fill="#e9b949"/>',
-  koffer: '<rect x="8" y="22" width="48" height="32" rx="5" fill="#1f4e79" stroke="#f4ecdc" stroke-width="3"/><path d="M24 22v-6h16v6" fill="none" stroke="#f4ecdc" stroke-width="3"/><path d="M8 36h48" stroke="#e9b949" stroke-width="3"/><circle cx="32" cy="36" r="4" fill="#e9b949"/>',
-  berg: '<path d="M4 54L24 18l10 16 8-12 18 32z" fill="#c98a4b" stroke="#2a1d16" stroke-width="3"/><path d="M24 18l-6 11 6-3 4 5 3-5z" fill="#f4ecdc"/><path d="M42 22l-4 7 4-2 3 3 2-3z" fill="#f4ecdc"/>',
-  geweih: '<g fill="none" stroke="#f4ecdc" stroke-width="4" stroke-linecap="round"><path d="M28 52C18 44 12 32 12 14M15 32L4 26M13 22L6 12M30 52C30 40 26 32 22 24"/><path d="M36 52C46 44 52 32 52 14M49 32L60 26M51 22L58 12M34 52C34 40 38 32 42 24"/></g><circle cx="32" cy="54" r="5" fill="#b8323a"/>',
-  feder: '<path d="M50 6C30 10 16 26 14 50l6-6c2-12 10-22 22-28C34 26 26 34 22 44c14-4 26-16 28-38z" fill="#f4ecdc" stroke="#2a1d16" stroke-width="2"/><path d="M14 50L8 58" stroke="#e9b949" stroke-width="4" stroke-linecap="round"/>',
-  pfote: '<g fill="#f4ecdc"><ellipse cx="32" cy="42" rx="13" ry="11"/><ellipse cx="16" cy="28" rx="6" ry="8"/><ellipse cx="26" cy="18" rx="6" ry="8"/><ellipse cx="38" cy="18" rx="6" ry="8"/><ellipse cx="48" cy="28" rx="6" ry="8"/></g>',
-  kamera: '<rect x="6" y="18" width="52" height="36" rx="6" fill="#d45d8a" stroke="#f4ecdc" stroke-width="3"/><circle cx="32" cy="36" r="11" fill="#0f1d3a" stroke="#f4ecdc" stroke-width="3"/><rect x="20" y="10" width="16" height="10" rx="3" fill="#f4ecdc"/><circle cx="48" cy="26" r="3" fill="#e9b949"/>',
-  kreuz: '<path d="M27 6h10v16h14v10H37v26H27V32H13V22h14z" fill="#e9b949" stroke="#2a1d16" stroke-width="2"/>',
-  damm: '<path d="M6 16h52l-8 40H14z" fill="#a9b6cc" stroke="#f4ecdc" stroke-width="3"/><path d="M6 30c8-4 12 4 20 0s12 4 20 0 8 2 12 0" stroke="#3d6fa8" stroke-width="4" fill="none"/><path d="M18 22h28M20 42h24" stroke="#2a1d16" stroke-width="2"/>',
-  wolf: '<path d="M10 10l12 14h20l12-14v22c0 14-10 24-22 24S10 46 10 32z" fill="#a9b6cc" stroke="#f4ecdc" stroke-width="3"/><circle cx="24" cy="34" r="3" fill="#0f1d3a"/><circle cx="40" cy="34" r="3" fill="#0f1d3a"/><path d="M28 44h8l-4 5z" fill="#0f1d3a"/>',
-  cara: '<path d="M32 4l22 8v18c0 14-10 24-22 30C20 54 10 44 10 30V12z" fill="#16213f" stroke="#e9b949" stroke-width="3"/><path d="M32 16l3 7 8 1-6 5 2 8-7-4-7 4 2-8-6-5 8-1z" fill="#e9b949"/><path d="M20 44h24" stroke="#b8323a" stroke-width="4"/>',
+  haus: '<path d="M8 30L32 10l24 20v24H8z" fill="#c98a4b" stroke="#2a1d16" stroke-width="3"/><path d="M4 32L32 8l28 24" fill="none" stroke="#f3ebd9" stroke-width="5" stroke-linecap="round"/><rect x="26" y="38" width="12" height="16" fill="#2a1d16"/><rect x="14" y="34" width="8" height="8" fill="#d4a94f"/><rect x="42" y="34" width="8" height="8" fill="#d4a94f"/>',
+  koffer: '<rect x="8" y="22" width="48" height="32" rx="5" fill="#1f4e79" stroke="#f3ebd9" stroke-width="3"/><path d="M24 22v-6h16v6" fill="none" stroke="#f3ebd9" stroke-width="3"/><path d="M8 36h48" stroke="#d4a94f" stroke-width="3"/><circle cx="32" cy="36" r="4" fill="#d4a94f"/>',
+  berg: '<path d="M4 54L24 18l10 16 8-12 18 32z" fill="#c98a4b" stroke="#2a1d16" stroke-width="3"/><path d="M24 18l-6 11 6-3 4 5 3-5z" fill="#f3ebd9"/><path d="M42 22l-4 7 4-2 3 3 2-3z" fill="#f3ebd9"/>',
+  geweih: '<g fill="none" stroke="#f3ebd9" stroke-width="4" stroke-linecap="round"><path d="M28 52C18 44 12 32 12 14M15 32L4 26M13 22L6 12M30 52C30 40 26 32 22 24"/><path d="M36 52C46 44 52 32 52 14M49 32L60 26M51 22L58 12M34 52C34 40 38 32 42 24"/></g><circle cx="32" cy="54" r="5" fill="#9a2f2f"/>',
+  feder: '<path d="M50 6C30 10 16 26 14 50l6-6c2-12 10-22 22-28C34 26 26 34 22 44c14-4 26-16 28-38z" fill="#f3ebd9" stroke="#2a1d16" stroke-width="2"/><path d="M14 50L8 58" stroke="#d4a94f" stroke-width="4" stroke-linecap="round"/>',
+  pfote: '<g fill="#f3ebd9"><ellipse cx="32" cy="42" rx="13" ry="11"/><ellipse cx="16" cy="28" rx="6" ry="8"/><ellipse cx="26" cy="18" rx="6" ry="8"/><ellipse cx="38" cy="18" rx="6" ry="8"/><ellipse cx="48" cy="28" rx="6" ry="8"/></g>',
+  kamera: '<rect x="6" y="18" width="52" height="36" rx="6" fill="#d45d8a" stroke="#f3ebd9" stroke-width="3"/><circle cx="32" cy="36" r="11" fill="#0b1a33" stroke="#f3ebd9" stroke-width="3"/><rect x="20" y="10" width="16" height="10" rx="3" fill="#f3ebd9"/><circle cx="48" cy="26" r="3" fill="#d4a94f"/>',
+  kreuz: '<path d="M27 6h10v16h14v10H37v26H27V32H13V22h14z" fill="#d4a94f" stroke="#2a1d16" stroke-width="2"/>',
+  damm: '<path d="M6 16h52l-8 40H14z" fill="#a9b6cc" stroke="#f3ebd9" stroke-width="3"/><path d="M6 30c8-4 12 4 20 0s12 4 20 0 8 2 12 0" stroke="#3d6fa8" stroke-width="4" fill="none"/><path d="M18 22h28M20 42h24" stroke="#2a1d16" stroke-width="2"/>',
+  wolf: '<path d="M10 10l12 14h20l12-14v22c0 14-10 24-22 24S10 46 10 32z" fill="#a9b6cc" stroke="#f3ebd9" stroke-width="3"/><circle cx="24" cy="34" r="3" fill="#0b1a33"/><circle cx="40" cy="34" r="3" fill="#0b1a33"/><path d="M28 44h8l-4 5z" fill="#0b1a33"/>',
+  cara: '<path d="M32 4l22 8v18c0 14-10 24-22 30C20 54 10 44 10 30V12z" fill="#16213f" stroke="#d4a94f" stroke-width="3"/><path d="M32 16l3 7 8 1-6 5 2 8-7-4-7 4 2-8-6-5 8-1z" fill="#d4a94f"/><path d="M20 44h24" stroke="#9a2f2f" stroke-width="4"/>',
   phone: '<path d="M18 8c4 0 6 8 7 12 1 3-3 5-3 8 3 6 8 11 14 14 3 0 5-4 8-3 4 1 12 3 12 7 0 6-6 10-10 10C24 56 8 40 8 18c0-4 4-10 10-10z" fill="currentColor"/>',
   hang: '<path d="M14 50c10 0 26 0 36 0" stroke="currentColor" stroke-width="6" stroke-linecap="round"/><path d="M8 34c16-12 32-12 48 0l-6 8-10-4v-6c-6-2-10-2-16 0v6l-10 4z" fill="currentColor"/>',
-  glocke: '<path d="M32 8c-10 0-16 8-16 18v12l-6 8h44l-6-8V26c0-10-6-18-16-18z" fill="#e9b949" stroke="#2a1d16" stroke-width="2"/><circle cx="32" cy="52" r="5" fill="#e9b949" stroke="#2a1d16" stroke-width="2"/>',
-  lupe: '<circle cx="26" cy="26" r="16" fill="none" stroke="#e9b949" stroke-width="6"/><path d="M38 38l16 16" stroke="#e9b949" stroke-width="8" stroke-linecap="round"/>',
-  geruecht: '<path d="M8 14h40v26H24l-12 10v-10H8z" fill="#f4ecdc" stroke="#2a1d16" stroke-width="2"/><path d="M16 24h24M16 32h16" stroke="#b8323a" stroke-width="3"/>',
+  glocke: '<path d="M32 8c-10 0-16 8-16 18v12l-6 8h44l-6-8V26c0-10-6-18-16-18z" fill="#d4a94f" stroke="#2a1d16" stroke-width="2"/><circle cx="32" cy="52" r="5" fill="#d4a94f" stroke="#2a1d16" stroke-width="2"/>',
+  lupe: '<circle cx="26" cy="26" r="16" fill="none" stroke="#d4a94f" stroke-width="6"/><path d="M38 38l16 16" stroke="#d4a94f" stroke-width="8" stroke-linecap="round"/>',
+  geruecht: '<path d="M8 14h40v26H24l-12 10v-10H8z" fill="#f3ebd9" stroke="#2a1d16" stroke-width="2"/><path d="M16 24h24M16 32h16" stroke="#9a2f2f" stroke-width="3"/>',
   // tab icons
   t_now: '<path d="M12 4v4M12 16v4M4 12h4M16 12h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/>',
   t_role: '<circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 21c1-5 4-7 8-7s7 2 8 7" fill="none" stroke="currentColor" stroke-width="2"/>',
@@ -108,7 +108,7 @@ async function boot() {
 function landing(msg) {
   $('#lmsg').textContent = msg || 'Am Silvesterabend bekommst du vom Gastgeber deinen persönlichen Link. Damit öffnest du hier deine Figur.';
   const f = document.createElement('div'); f.className = 'pfoot';
-  f.innerHTML = '<span class="ribbon">31. Dezember 2026</span><a href="#spielleiter" class="muted">Für den Spielleiter</a>';
+  f.innerHTML = '<a href="#spielleiter" class="muted">Für den Spielleiter</a>';
   $('#landing').append(f);
   addEventListener('hashchange', () => location.reload());
 }
@@ -124,10 +124,10 @@ function intro() {
   const name = CAST[ME.id];
   app.innerHTML = `
   <section class="poster">
-    <div class="art"><img src="cover.svg" alt=""></div>
+    <div class="art"><img src="poster.jpg" width="900" height="1108" alt="Plakat: Die Glocken vom Reschensee"></div>
     <div class="ptitle">
-      <p class="kick">${esc(C.sub)}</p>
-      <h1>Die Glocken<br>vom Reschensee</h1>
+      <h1 class="sr">Die Glocken vom Reschensee</h1>
+      <p class="kick">Silvesternacht 2026</p>
       <p class="lede">${name ? `Servus ${esc(name)}! ` : ''}Heute Abend bist du <b>${esc(ME.name)}</b>, ${esc(ME.job)}.</p>
     </div>
     <div class="pfoot">
@@ -152,7 +152,7 @@ function startCard() {
   <div class="check"><i>1</i><span>Ton laut, Handy nicht stumm. Anrufe bitte auf Lautsprecher.</span></div>
   <div class="check"><i>2</i><span>Diese Seite offen lassen. Der Bildschirm bleibt an, wenn möglich. Ein Ladekabel hilft.</span></div>
   <div class="check"><i>3</i><span>Tipp: Zum Home-Bildschirm hinzufügen, dann läuft es auch ohne Netz.</span></div>
-  <p id="pre" class="muted" style="color:#f4ecdc">Lade Töne …</p>
+  <p id="pre" class="muted" style="color:#f3ebd9">Lade Töne …</p>
   <button class="btn gold wide" id="go">Spiel starten</button></div>`;
 }
 async function preload() {
