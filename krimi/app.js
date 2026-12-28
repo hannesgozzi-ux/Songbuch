@@ -44,6 +44,7 @@ const I = {
   t_notes: '<path d="M5 3h10l4 4v14H5z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 11h8M8 15h8" stroke="currentColor" stroke-width="2"/>',
 };
 const svg = (k, vb = '0 0 64 64') => `<svg viewBox="${vb}" aria-hidden="true">${I[k] || ''}</svg>`;
+const medal = r => `<div class="medal pic" style="background:${esc(r.color)}">${svg(r.emblem)}<img src="p/${esc(r.id)}.jpg" alt="" onerror="this.remove()"></div>`;
 const tsvg = k => `<svg viewBox="0 0 24 24" aria-hidden="true">${I[k]}</svg>`;
 
 /* ---------------- state ---------------- */
@@ -124,10 +125,9 @@ function intro() {
   const name = CAST[ME.id];
   app.innerHTML = `
   <section class="poster">
-    <div class="art"><img src="poster.jpg" width="900" height="1108" alt="Plakat: Die Glocken vom Reschensee"></div>
+    <div class="art"><img src="poster.jpg" width="900" height="1273" alt="Plakat: Die Glocken vom Reschensee"></div>
     <div class="ptitle">
       <h1 class="sr">Die Glocken vom Reschensee</h1>
-      <p class="kick">Silvesternacht 2026</p>
       <p class="lede">${name ? `Servus ${esc(name)}! ` : ''}Heute Abend bist du <b>${esc(ME.name)}</b>, ${esc(ME.job)}.</p>
     </div>
     <div class="pfoot">
@@ -246,7 +246,7 @@ const findEvent = id => { for (const rid of ORDER()) { if (rid === 'ak') continu
 function incoming(e) {
   return new Promise(done => {
     const el = document.createElement('div'); el.className = 'call ring';
-    el.innerHTML = `<div><p class="st">Eingehender Anruf</p><div class="ava">${svg('cara')}</div><h2>Commissario Tappeiner</h2><p class="st">Carabinieri Mals</p>
+    el.innerHTML = `<div><p class="st">Eingehender Anruf</p><div class="ava pic"><img src="p/commissario.jpg" alt=""></div><h2>Commissario Tappeiner</h2><p class="st">Carabinieri Mals</p>
       <p style="margin-top:14px">${esc(e.text || '')}</p><div class="bars" hidden>${'<i></i>'.repeat(18)}</div><div class="after" hidden></div></div>
       <div class="acts"><div><button class="no" aria-label="Später">${svg('hang')}</button><span>Später</span></div><div><button class="ok" aria-label="Annehmen">${svg('phone')}</button><span>Annehmen</span></div></div>`;
     document.body.append(el);
@@ -297,7 +297,7 @@ async function replay(id) {
   const e = findEvent(id); if (!e) return;
   if (e.type === 'call') {
     const el = document.createElement('div'); el.className = 'call';
-    el.innerHTML = `<div><p class="st">${ST.missed && ST.missed[id] ? 'Verpasster Anruf' : 'Anruf noch einmal anhören'}</p><div class="ava">${svg('cara')}</div><h2>Commissario Tappeiner</h2><p style="margin-top:14px">${esc(e.text || '')}</p><div class="bars" hidden>${'<i></i>'.repeat(18)}</div><div class="after" hidden></div></div><div class="acts"></div>`;
+    el.innerHTML = `<div><p class="st">${ST.missed && ST.missed[id] ? 'Verpasster Anruf' : 'Anruf noch einmal anhören'}</p><div class="ava pic"><img src="p/commissario.jpg" alt=""></div><h2>Commissario Tappeiner</h2><p style="margin-top:14px">${esc(e.text || '')}</p><div class="bars" hidden>${'<i></i>'.repeat(18)}</div><div class="after" hidden></div></div><div class="acts"></div>`;
     document.body.append(el);
     talk(e, el, () => { el.remove(); render(); });
   } else if (e.type === 'evidence') evModal(e);
@@ -396,7 +396,7 @@ function feedItem(e) {
 }
 function roleHTML() {
   const r = ME;
-  return `<div class="rolehead"><div class="medal" style="background:${esc(r.color)}">${svg(r.emblem)}</div><div><h2>${esc(r.name)}</h2><p>${esc(r.age)} Jahre · ${esc(r.job)}</p></div></div>
+  return `<div class="rolehead">${medal(r)}<div><h2>${esc(r.name)}</h2><p>${esc(r.age)} Jahre · ${esc(r.job)}</p></div></div>
   ${r.murderer ? `<div class="mur">Du bist die Täterin.</div>` : ''}
   <div class="card"><p class="lab">Wer du bist</p>${para(r.bio)}</div>
   <div class="card"><p class="lab">Das Opfer</p><h3>${esc(C.victim.name)}</h3><p>${esc(C.victim.text)}</p></div>
@@ -419,7 +419,7 @@ function rulesHTML() {
   <li>Ablauf: Ankunft, dann je eine Hinweisrunde zu Vorspeise, Hauptgang und Dessert, zum Schluss die Anklage. Zusammen etwa 2½ Stunden.</li></ul></div>`;
 }
 function guestsHTML(live) {
-  return `<h2 style="margin:8px 0 12px">Die Gäste</h2><div class="guests">${roster().map(r => `<div class="card guest"><div class="medal" style="background:${esc(r.color)}">${svg(r.emblem)}</div><div>
+  return `<h2 style="margin:8px 0 12px">Die Gäste</h2><div class="guests">${roster().map(r => `<div class="card guest">${medal(r)}<div>
    <h3>${esc(r.name)}</h3>${CAST[r.id] ? `<div class="pl">gespielt von ${esc(CAST[r.id])}${r.id === ME.id ? ' (du)' : ''}</div>` : r.id === ME.id ? '<div class="pl">das bist du</div>' : ''}
    <p>${esc(r.public)}</p>
    ${live && r.id !== ME.id ? `<div class="sus">Dein Verdacht <span>${[1, 2, 3].map(v => `<button data-sus="${r.id}" data-v="${(ST.sus[r.id] || 0) === v ? v - 1 : v}" class="${(ST.sus[r.id] || 0) >= v ? 'on' : ''}" aria-label="Verdacht Stufe ${v}">${(ST.sus[r.id] || 0) >= v ? '●' : '○'}</button>`).join(' ')}</span></div>` : ''}
@@ -484,7 +484,7 @@ function bindView() {
   const vs = $('#vs', m); if (vs) vs.onclick = () => { ST.vote = {who: $('#vw').value, time: $('#vt').value, motive: $('#vm').value.trim(), how: $('#vh').value.trim()}; save(); render(); };
   ['vw', 'vt', 'vm', 'vh'].forEach(i => { const el = $('#' + i, m); if (el) el.onchange = () => { ST.vote = {...(ST.vote || {}), who: $('#vw').value, time: $('#vt').value, motive: $('#vm').value.trim(), how: $('#vh').value.trim()}; save(); }; });
   const so = $('#sol', m); if (so) so.onclick = () => confirmBox('Auflösung zeigen?', 'Haben alle ihren Verdacht laut gesagt?', 'Ja, Auflösung', async () => { await loadSol(); ST.solved = Date.now(); save(); play('sfx_seeglocken', {vol: 0.6}); render(); });
-  const ep = $('#epi', m); if (ep) ep.onclick = () => { const el = document.createElement('div'); el.className = 'call'; el.innerHTML = `<div><p class="st">Anruf</p><div class="ava">${svg('cara')}</div><h2>Commissario Tappeiner</h2><div class="bars" hidden>${'<i></i>'.repeat(18)}</div><div class="after" hidden></div></div><div class="acts"></div>`; document.body.append(el); talk({id: 'epilog', audio: 'call_epilog', tr: '', after: 'Prost Neujahr!'}, el, () => el.remove()); };
+  const ep = $('#epi', m); if (ep) ep.onclick = () => { const el = document.createElement('div'); el.className = 'call'; el.innerHTML = `<div><p class="st">Anruf</p><div class="ava pic"><img src="p/commissario.jpg" alt=""></div><h2>Commissario Tappeiner</h2><div class="bars" hidden>${'<i></i>'.repeat(18)}</div><div class="after" hidden></div></div><div class="acts"></div>`; document.body.append(el); talk({id: 'epilog', audio: 'call_epilog', tr: '', after: 'Prost Neujahr!'}, el, () => el.remove()); };
 }
 async function loadSol() { if (!SOL) SOL = await getJSON(C.S, 's.bin'); }
 
